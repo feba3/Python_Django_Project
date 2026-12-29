@@ -68,7 +68,7 @@ const handleSubmit = async e => {
  <div
     className="min-h-screen flex items-center justify-center p-6"
     style={{
-      backgroundImage: "url('./public/bg.jpg')",  // put image in /public folder
+      backgroundImage: "url('/bg.jpg')",  // put image in /public folder
       backgroundSize: "cover",
       backgroundPosition: "center",
       backgroundRepeat: "no-repeat",
