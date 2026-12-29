@@ -13,7 +13,7 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 from pathlib import Path
 import os
 from datetime import timedelta
-
+import dj_database_url
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -22,13 +22,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-g0)kn-jpm+rmx&+g0mv=od#rkc=yibq3he*2$s$q+h4rw4a)tf'
+# SECRET_KEY = 'django-insecure-g0)kn-jpm+rmx&+g0mv=od#rkc=yibq3he*2$s$q+h4rw4a)tf'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# DEBUG = True
 
-ALLOWED_HOSTS = []
+# ALLOWED_HOSTS = []
 
+SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-local-development-key")
+
+DEBUG = os.environ.get("DEBUG", "False") == "True"
+
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    ".onrender.com",
+]
 
 # Application definition
 
@@ -80,15 +89,23 @@ WSGI_APPLICATION = 'store.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'ecm_db',
+#         'USER': 'postgres',
+#         'PASSWORD': 'mydb@1234',  # Make sure this is correct
+#         'HOST': 'localhost',
+#         'PORT': '5434',
+#     }
+# }
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'ecm_db',
-        'USER': 'postgres',
-        'PASSWORD': 'mydb@1234',  # Make sure this is correct
-        'HOST': 'localhost',
-        'PORT': '5434',
-    }
+    "default": dj_database_url.config(
+        default=os.environ.get("DATABASE_URL"),
+        conn_max_age=600,
+        ssl_require=not DEBUG,
+    )
 }
 
 
@@ -139,11 +156,19 @@ CSRF_TRUSTED_ORIGINS=[
 
     "http://127.0.0.1:5173"
 ]
-CORS_ALLOWED_ORIGINS = [
-     "http://localhost:5173",  # your frontend URL
+# CORS_ALLOWED_ORIGINS = [
+#      "http://localhost:5173",  # your frontend URL
 
-     "http://localhost:5173"
+#      "http://localhost:5173"
+# ]
+CORS_ALLOWED_ORIGINS = [
+    "https://python-django-project-pvjr.vercel.app",
+    "http://localhost:5173",
 ]
+
+CORS_ALLOW_CREDENTIALS = True
+
+
 
 CORS_ALLOW_CREDENTIALS = True
 CORS_EXPOSE_HEADERS =[
